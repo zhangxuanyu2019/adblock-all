@@ -1,0 +1,10 @@
+#!name=财新去广告
+#!desc=信息流/开屏广告 by Brio
+
+[Rewrite]
+^https?:\/\/gg\.caixin\.com\/ - reject-200
+^https?:\/\/gateway\.caixin\.com\/api\/app-api\/adInfoData\/ - reject-200
+^https?:\/\/gateway\.caixin\.com\/api\/app-api\/poster\/getAll - reject-200
+
+[MITM]
+hostname = gg.caixin.com, gateway.caixin.com

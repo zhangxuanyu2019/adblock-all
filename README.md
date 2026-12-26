@@ -3,7 +3,7 @@
 ![GitHub stars](https://img.shields.io/github/stars/zhangxuanyu2019/adblock-all?style=social)
 ![GitHub last commit](https://img.shields.io/github/last-commit/zhangxuanyu2019/adblock-all)
 
-Quantumult X / Loon / Surge 去广告规则集，持续更新。规则经真机抓包验证，不靠猜。
+Quantumult X / Loon / Surge 去广告规则集，持续更新。
 
 ## 目录
 

@@ -1,8 +1,12 @@
 #!name=微信公众号去广告
-#!desc=公众号文章广告 by Brio
+#!desc=文章内广告（信息流广告去不掉）；接口组合参考 RuCu6
 
-[Script]
-微信公众号去广告 = type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad, requires-body=1, script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/wechat-clean.js
+[URL Rewrite]
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle)\? - reject-dict
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/relatedsearchword - reject-dict
+
+[Rule]
+DOMAIN-SUFFIX,wxs.qq.com,REJECT
 
 [MITM]
 hostname = %APPEND% mp.weixin.qq.com

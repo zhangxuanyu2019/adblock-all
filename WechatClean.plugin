@@ -7,8 +7,11 @@
 [Script]
 http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/(cps_product_info|getappmsgad|jsmonitor|masonryfeed|relatedarticle|relatedsearchword) script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/wechat-clean.js, requires-body=true, timeout=10, tag=微信公众号去广告
 
+[Rewrite]
+^https?:\/\/[^/]*\.wxs\.qq\.com\/ - reject
+
 [Rule]
 DOMAIN-SUFFIX,wxs.qq.com,REJECT
 
 [MITM]
-hostname = mp.weixin.qq.com
+hostname = mp.weixin.qq.com, *.wxs.qq.com

@@ -14,7 +14,7 @@ if (typeof $request !== "undefined") {
     body: ""
   }).then(r => {
     let msg = r.body;
-    try { const o = JSON.parse(r.body); msg = o.code === 0 ? "签到成功 +" + o.data + " 积分" : o.msg; } catch(e) {}
+    try { const o = JSON.parse(r.body); msg = o.code === 0 ? (typeof o.data === "number" ? "签到成功 +" + o.data + " 积分" : String(o.data)) : o.msg; } catch(e) {}
     $notify("财新签到", "", msg);
     $done();
   }, e => { $notify("财新签到", "失败", String(e.error || e)); $done(); });

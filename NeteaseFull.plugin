@@ -9,3 +9,4 @@ http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|
 
 [MITM]
 hostname = *.music.163.com
+http-request ^https?:\/\/music\.163\.com\/wyy-settings script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, tag=去广告设置

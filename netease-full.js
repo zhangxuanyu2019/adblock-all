@@ -53,6 +53,7 @@ if (url.includes("/wyy-settings")) {
   }
 } else {
   let body = ($response && $response.body) || "";
+  try{ if(/framework\/(top\/)?tab/.test(url) && typeof $notify!=="undefined") $notify("网易云Tab调试", url.split("/").pop(), "len="+body.length+" "+body.slice(0,120)); }catch(e){}
   try {
     const cfg = loadCfg();
     const isBottom = /link\/home\/framework\/tab/.test(url) && !/top\/tab/.test(url);

@@ -40,13 +40,25 @@ https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseClean.sgmodu
 
 ## 网易云音乐净化（测试版）
 
-原作者 Yu9191，来源 githubdulong/Script 仓库，在此注明。Quantumult X 远程重写：
+原作者 Yu9191，来源 githubdulong/Script 仓库，在此注明。装好后杀掉网易云重开，侧边栏「去广告设置」里调开关。与普通版二选一，不要同时装。
+
+**Quantumult X 远程重写**
 
 ```
 https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseFullTest.conf
 ```
 
-装好后杀掉网易云重开，侧边栏「去广告设置」里调开关。与普通版二选一。
+**Loon 插件**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseFullTest.plugin
+```
+
+**Surge 模块**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseFullTest.sgmodule
+```
 
 ## 财新
 

@@ -1,0 +1,12 @@
+#!name = QQ音乐去广告
+#!desc = QQ音乐开屏广告拦截（2026-12-27 真机抓包）
+#!system = ios
+#!category = QQ音乐
+[Rule]
+DOMAIN,ad.tencentmusic.com,REJECT-NO-DROP
+DOMAIN,adcdn6.tencentmusic.com,REJECT-NO-DROP
+DOMAIN,adstats.tencentmusic.com,REJECT-NO-DROP
+DOMAIN,sdkreport.e.qq.com,REJECT-NO-DROP
+DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP
+[MITM]
+hostname = %APPEND% ad.tencentmusic.com, adcdn6.tencentmusic.com, adstats.tencentmusic.com

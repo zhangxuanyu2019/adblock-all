@@ -36,6 +36,35 @@ https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseClean.sgmodu
 装好后杀掉网易云重开。评论区广告随机出现，没去掉就更新一次远端规则再看。
 
 
+
+## 网易云音乐去广告内置开关版
+
+开屏/弹窗/评论区/Tab/首页卡片全净化。接口参考 githubdulong/Script 公开规则，在此注明。
+
+### 订阅地址
+
+**Quantumult X 远程重写**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseFull.conf
+```
+
+**Loon 插件**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseFull.plugin
+```
+
+**Surge 模块**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/NeteaseFull.sgmodule
+```
+
+### 设置说明
+
+装好后杀掉网易云重开。与普通版二选一，不要同时装。
+
 ## 财新
 
 信息流/开屏广告 + 每日自动签到。

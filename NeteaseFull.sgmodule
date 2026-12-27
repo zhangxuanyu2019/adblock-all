@@ -9,3 +9,4 @@
 
 [MITM]
 hostname = %APPEND% *.music.163.com
+去广告设置 = type=http-request, pattern=^https?:\/\/music\.163\.com\/wyy-settings, requires-body=1, script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js

@@ -11,5 +11,7 @@ DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP
 DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP
 DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP
 DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP
+DOMAIN,tmead.y.qq.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,gdtimg.com,REJECT-NO-DROP
 [MITM]
 hostname = %APPEND% ad.tencentmusic.com, adcdn6.tencentmusic.com, adstats.tencentmusic.com

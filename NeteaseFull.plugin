@@ -1,12 +1,28 @@
 #!name=网易云音乐去广告内置开关版
-#!desc=开屏/弹窗/评论区/Tab/首页卡片净化；接口参考 githubdulong/Script
+#!desc=接口与默认开关参考 Yu9191 / githubdulong/Script 公开模块，在此注明；脚本为自写。默认隐藏漫游/关注/搜索，顶部只留心动+推荐，首页只留雷达歌单/你的专属歌单/私房推荐歌曲/红心相似歌曲。设置页：浏览器打开 music.163.com/wyy-settings，保存后重启网易云。
+#!author=Brio
 
 [Script]
-http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|comment\/feed\/inserted\/resources\/combined|sp\/flow\/popup\/query|link\/home\/framework\/(tab|top\/tab)|homepage\/block\/page|link\/page\/(rcmd|discovery)\/resource\/show|link\/position\/show\/resource|vipactivity\/app\/cashier\/setting\/get) script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=网易云全净化
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get|v1\/user\/info|resource\/comments\/reply\/preload|comment\/feed\/inserted\/resources\/combined) script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=网易广告
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/sp\/flow\/popup\/query script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=流量弹窗
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/tab script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=底部标签
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/top\/tab script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=顶部标签
+http-response ^https?:\/\/((ipv4|interface\d?)\.)?music\.163\.com\/x?e?api\/vipactivity\/app\/cashier\/setting\/get script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=收银广告
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)) script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=首页推荐
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/page\/discovery\/resource\/show script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=发现页面
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=我的页面
+http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=关注列表
+http-request ^https?:\/\/music\.163\.com\/wyy-settings script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=去广告设置
 
 [Rewrite]
 ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/ad - reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/[wx]?e?api\/(?:side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) - reject-dict
+^https?:\/\/music\.163\.com\/x?eapi\/delivery\/(batch-deliver|deliver) - reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/x?eapi\/(?:resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) - reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/[wx]?e?api\/search\/default - reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/[wx]?e?api\/(?:search\/(chart|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) - reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/x?eapi\/(?:mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) - reject-dict
+^https?:\/\/interface\d?\.music\.163\.com\/store\/x?e?api\/(webconfig|entryconfig) - reject-dict
 
 [MITM]
-hostname = *.music.163.com
-http-request ^https?:\/\/music\.163\.com\/wyy-settings script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, tag=去广告设置
+hostname = music.163.com, *.music.163.com

@@ -122,8 +122,38 @@ https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/WechatClean.sgmodul
 装好后打开任意公众号文章看文末广告。QX 用户还要手动加分流规则到 `[filter_local]`：`host-suffix, wxs.qq.com, reject`（Loon/Surge 已内置）。判断有没有命中：请求记录里有 `mp.weixin.qq.com/mp/getappmsgad` 且策略为 REJECT/脚本才算命中。
 
 
+## QQ音乐去广告（开屏+推荐页）
+
+2026-12-27 真机抓包：广告走 `ad.tencentmusic.com` / `tmead.y.qq.com` 下发、`adcdn6.tencentmusic.com` 素材、广点通 `gdt.qq.com` / `pgdt.gtimg.cn` / `gdtimg.com`。
+
+**Quantumult X 重写**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/QQMusicClean.conf
+```
+
+**Loon 插件**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/QQMusicClean.plugin
+```
+
+**Surge 模块**
+
+```
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/QQMusicClean.sgmodule
+```
+
+### 设置说明
+
+QX 用户还要把拦截规则加到 `[filter_local]` **最前面**（加在后面会被前面的规则先匹配）：`host, ad.tencentmusic.com, reject`、`host, adcdn6.tencentmusic.com, reject`、`host, tmead.y.qq.com, reject`、`host, pgdt.gtimg.cn, reject`、`host-suffix, gdt.qq.com, reject`、`host-suffix, gdtimg.com, reject`。Loon/Surge 已内置。
+
+注意：开屏和推荐页广告会预加载缓存，清缓存清不掉。装好规则后广告还在的话，卸载重装 QQ 音乐即可（2026-12-27 实测有效）。
+
+
 ## 更新日志
 
+- 2026-12-27：新增 QQ音乐去广告（开屏+推荐页，QX/Loon/Surge 三版，卸载重装后实测无广告）
 - 2026-12-27：README 改为各端订阅链接 + 设置说明
 - 2026-12-26：新增微信公众号去广告（待验证，接口组合参考 RuCu6）
 - 2026-12-26：新增财新去广告 + 自动签到（QX/Loon/Surge 三版）

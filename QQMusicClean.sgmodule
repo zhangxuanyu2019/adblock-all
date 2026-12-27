@@ -8,5 +8,8 @@ DOMAIN,adcdn6.tencentmusic.com,REJECT-NO-DROP
 DOMAIN,adstats.tencentmusic.com,REJECT-NO-DROP
 DOMAIN,sdkreport.e.qq.com,REJECT-NO-DROP
 DOMAIN,pgdt.gtimg.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,gdt.qq.com,REJECT-NO-DROP
+DOMAIN-SUFFIX,reachmax.cn,REJECT-NO-DROP
+DOMAIN-SUFFIX,miaozhen.com,REJECT-NO-DROP
 [MITM]
 hostname = %APPEND% ad.tencentmusic.com, adcdn6.tencentmusic.com, adstats.tencentmusic.com

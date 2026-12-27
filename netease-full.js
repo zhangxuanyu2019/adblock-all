@@ -170,6 +170,11 @@ document.getElementById("reset").onclick=async()=>{
       if(isFollow&&cfg.followTip&&(v.mutualFollow===false||v.isMutualFollow===false||v.followed===false)){
         v.followTip=cfg.followText;
       }
+      if(url.includes("link/position/show/resource")){
+        for(const k of Object.keys(v)){
+          if(v[k]==="AI写歌") v[k]="去广告设置";
+        }
+      }
       for(const k of Object.keys(v)){
         if(/^(ad|ads|advert|promotion|banner|popup)$/i.test(k)){ delete v[k]; continue; }
         v[k]=walk(v[k]);

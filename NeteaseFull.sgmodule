@@ -1,0 +1,11 @@
+#!name=网易云音乐去广告内置开关版
+#!desc=开屏/弹窗/评论区/Tab/首页卡片净化；接口参考 githubdulong/Script
+
+[Script]
+网易云全净化 = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|comment\/feed\/inserted\/resources\/combined|sp\/flow\/popup\/query|link\/home\/framework\/(tab|top\/tab)|homepage\/block\/page|link\/page\/(rcmd|discovery)\/resource\/show|link\/position\/show\/resource|vipactivity\/app\/cashier\/setting\/get), requires-body=1, timeout=20, script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js
+
+[URL Rewrite]
+^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/ad - reject-dict
+
+[MITM]
+hostname = %APPEND% *.music.163.com

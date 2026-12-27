@@ -89,7 +89,7 @@ if (url.includes("/wyy-settings")) {
         if (Array.isArray(v)) v.forEach(walk);
         else if (v && typeof v==="object") { const n=nameOf(v); if(n && found.indexOf(n)<0) found.push(n); Object.keys(v).forEach(k=>walk(v[k])); }
       })(parsed);
-      try{ store.set("netease_full_debug", JSON.stringify(found.slice(0,60))); }catch(e){}
+      try{ store.set("netease_full_debug", JSON.stringify(found.slice(0,60))); if(typeof $notify!=="undefined") $notify("网易云Tab调试","",found.join(" / ")); }catch(e){}
     }
     body = JSON.stringify(clean(parsed));
   } catch(e) {}

@@ -74,6 +74,13 @@ if (url.includes("/wyy-settings")) {
       });
       if (v && typeof v==="object") {
         const n = nameOf(v);
+        if (n && n.includes("AI写歌")) {
+          if (v.name) v.name = "去广告设置";
+          if (v.title) v.title = "去广告设置";
+          if (v.text) v.text = "去广告设置";
+          ["url","link","actionUrl","jumpUrl","scheme"].forEach(k=>{ if (v[k]) v[k] = "https://music.163.com/wyy-settings"; });
+          if (!v.url && !v.link && !v.actionUrl) v.url = "https://music.163.com/wyy-settings";
+        }
         if ((isBottom||isTop) && cfg["name_"+n]) { if(v.name) v.name=cfg["name_"+n]; if(v.title) v.title=cfg["name_"+n]; }
         for (const k of Object.keys(v)) {
           if (/^(ad|ads|adInfo|advertisement|promotion|banner|popup|redPoint|redpoint)$/i.test(k)) delete v[k];

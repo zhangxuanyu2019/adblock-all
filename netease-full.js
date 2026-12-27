@@ -64,9 +64,12 @@ if (url.includes("/wyy-settings")) {
         if (!x || typeof x!=="object") return true;
         if (x.ad || x.adInfo || x.promotion || x.isAd) return false;
         const n = nameOf(x);
-        if (isBottom && BOTTOM.includes(n) && cfg[n]) return false;
-        if (isTop && TOP.includes(n) && !cfg[n]) return false;
-        if (isHome && HOME.includes(n) && !cfg[n]) return false;
+        const bHit = BOTTOM.find(t=>n===t||n.includes(t));
+        const tHit = TOP.find(t=>n===t||n.includes(t));
+        const hHit = HOME.find(t=>n===t||n.includes(t));
+        if (isBottom && bHit && cfg[bHit]) return false;
+        if (isTop && tHit && !cfg[tHit]) return false;
+        if (isHome && hHit && !cfg[hHit]) return false;
         return true;
       });
       if (v && typeof v==="object") {

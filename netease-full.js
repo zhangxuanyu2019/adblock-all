@@ -6,7 +6,7 @@ const store = {
   set(k,v){ try{ if(typeof $prefs!=="undefined") $prefs.setValueForKey(v,k); else if(typeof $persistentStore!=="undefined") $persistentStore.write(v,k); }catch(e){} }
 };
 const BOTTOM = ["发现","漫游","笔记","关注","搜索"];
-const TOP = ["心动","音乐","播客","听书","活动Tab"];
+const TOP = ["心动","音乐","播客","听书","活动Tab","年报","免费听","福利","AI写歌"];
 const HOME = ["问候语","每日推荐","推荐歌单","最近常听","音乐合伙人","雷达歌单","排行榜","推荐专属歌单","你的专属歌单","私房推荐歌曲","红心相似歌曲"];
 const DEFAULTS = {"漫游":true,"关注":true,"搜索":true,"心动":true,"雷达歌单":true,"你的专属歌单":true,"私房推荐歌曲":true,"红心相似歌曲":true};
 const CODES = {FX:"发现",MY:"漫游",DT:"笔记",GZ:"关注",SOU:"搜索",XD:"心动",YY:"音乐",BK:"播客",TS:"听书",HDTAB:"活动Tab",PRGG:"问候语",PRDRD:"每日推荐",PRSCVPT:"推荐歌单",PRST:"最近常听",HMPR:"音乐合伙人",PRRR:"雷达歌单",PRRK:"排行榜",PRMST:"推荐专属歌单",PRCN:"你的专属歌单",PRPRS:"私房推荐歌曲",PRRSS:"红心相似歌曲"};

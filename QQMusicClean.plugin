@@ -1,6 +1,9 @@
 #!name = QQ音乐去广告
-#!desc = QQ音乐开屏广告拦截（2026-12-27 真机抓包）
+#!desc = QQ音乐开屏+推荐页广告拦截（2026-12-27 真机抓包）
 #!system = iOS
+
+# 注意：开屏素材会 WiFi 预加载缓存，清缓存清不掉；装好规则后若旧广告还在，卸载重装一次清掉缓存，之后新广告下不来。
+
 [Rule]
 DOMAIN, ad.tencentmusic.com, REJECT
 DOMAIN, adcdn6.tencentmusic.com, REJECT
@@ -12,5 +15,12 @@ DOMAIN-SUFFIX, reachmax.cn, REJECT
 DOMAIN-SUFFIX, miaozhen.com, REJECT
 DOMAIN, tmead.y.qq.com, REJECT
 DOMAIN-SUFFIX, gdtimg.com, REJECT
+
+[Rewrite]
+# 开屏素材路径（参考 fmz200/wool_scripts QQMusic.snippet）
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ - reject
+^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/targeted_ads - reject-img
+^https?:\/\/us\.l\.qq\.com\/exapp - reject
+
 [MITM]
-hostname = ad.tencentmusic.com, adcdn6.tencentmusic.com, adstats.tencentmusic.com
+hostname = ad.tencentmusic.com, adcdn6.tencentmusic.com, adstats.tencentmusic.com, y.gtimg.cn, us.l.qq.com

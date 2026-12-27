@@ -44,7 +44,7 @@ if (url.includes("/wyy-settings")) {
     for (const n of ["首页","我的","漫游","笔记","发现"]) names += '<div class=row><span>'+n+'</span><input type=text data-name="'+n+'" placeholder=原名 value="'+(cfg["name_"+n]||"")+'"></div>';
     const html = '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>去广告设置</title>'
       + '<style>body{font-family:-apple-system;background:#eef2f8;margin:0;padding:16px}h3{color:#666;font-size:13px;font-weight:400}.card{background:#fff;border-radius:14px;padding:4px 16px;margin-bottom:8px}.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eee}.row:last-child{border-bottom:0}input[type=checkbox]{width:44px;height:24px;accent-color:#f33}input[type=text]{border:0;text-align:right;font-size:15px;width:120px}button{width:100%;padding:16px;border:0;border-radius:14px;background:#fff;color:#f33;font-size:16px;margin-top:12px}</style>'
-      + '<h2>去广告设置</h2>' + rows + '<h3>底部 Tab 名称（留空保持原名）</h3><div class=card>' + names + '</div>'
+      + '<h2>去广告设置</h2><pre style="white-space:pre-wrap;font-size:12px;color:#666">' + (store.get('netease_full_debug')||'暂无调试信息') + '</pre>' + rows + '<h3>底部 Tab 名称（留空保持原名）</h3><div class=card>' + names + '</div>'
       + '<button onclick="save()">保存</button><button onclick="reset()">恢复默认</button>'
       + '<script>function collect(){var o={};document.querySelectorAll("input[type=checkbox]").forEach(function(i){o[i.dataset.k]=i.checked});document.querySelectorAll("input[type=text]").forEach(function(i){if(i.value)o["name_"+i.dataset.name]=i.value});return o}'
       + 'function save(){fetch(location.pathname+"?save="+encodeURIComponent(JSON.stringify(collect()))).then(function(){alert("已保存，重启网易云生效")})}'
@@ -82,7 +82,16 @@ if (url.includes("/wyy-settings")) {
       }
       return v;
     };
-    body = JSON.stringify(clean(JSON.parse(body)));
+    const parsed = JSON.parse(body);
+    if (isTop || isBottom) {
+      const found = [];
+      (function walk(v){
+        if (Array.isArray(v)) v.forEach(walk);
+        else if (v && typeof v==="object") { const n=nameOf(v); if(n && found.indexOf(n)<0) found.push(n); Object.keys(v).forEach(k=>walk(v[k])); }
+      })(parsed);
+      try{ store.set("netease_full_debug", JSON.stringify(found.slice(0,60))); }catch(e){}
+    }
+    body = JSON.stringify(clean(parsed));
   } catch(e) {}
   $done({body});
 }

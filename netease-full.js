@@ -53,7 +53,6 @@ if (url.includes("/wyy-settings")) {
   }
 } else {
   let body = ($response && $response.body) || "";
-  try{ if(/framework\/(top\/)?tab/.test(url) && typeof $notify!=="undefined") $notify("网易云Tab调试", url.split("/").pop(), "len="+body.length+" "+body.slice(0,120)); }catch(e){}
   try {
     const cfg = loadCfg();
     const isBottom = /link\/home\/framework\/tab/.test(url) && !/top\/tab/.test(url);
@@ -90,7 +89,7 @@ if (url.includes("/wyy-settings")) {
         if (Array.isArray(v)) v.forEach(walk);
         else if (v && typeof v==="object") { const n=nameOf(v); if(n && found.indexOf(n)<0) found.push(n); Object.keys(v).forEach(k=>walk(v[k])); }
       })(parsed);
-      try{ store.set("netease_full_debug", JSON.stringify(found.slice(0,60))); if(typeof $notify!=="undefined") $notify("网易云Tab调试","",found.join(" / ")); }catch(e){}
+      try{ store.set("netease_full_debug", JSON.stringify(found.slice(0,60))); }catch(e){}
     }
     body = JSON.stringify(clean(parsed));
   } catch(e) {}

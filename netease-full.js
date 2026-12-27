@@ -80,8 +80,7 @@ document.querySelectorAll("button[data-g]").forEach(b=>b.onclick=()=>{
   const g=b.dataset.g,i=+b.dataset.i,j=i+(+b.dataset.d);
   if(j<0||j>=cfg[g].length)return;
   [cfg[g][i],cfg[g][j]]=[cfg[g][j],cfg[g][i]];
-  location.reload();
-  fetch("/wyy-settings-save",{method:"POST",body:JSON.stringify(collect())});
+  fetch("/wyy-settings-save",{method:"POST",body:JSON.stringify(collect())}).then(()=>location.reload());
 });
 function collect(){
   const c=JSON.parse(JSON.stringify(cfg));

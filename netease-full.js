@@ -1,59 +1,85 @@
-#!name= 网易音乐
-#!desc= 网易云音乐全面净化(自定义)去广告@Yu9191
-#!system= ios
-#!category= 网易云音乐
-#!arguments= 隐藏底部标签开关↓:--,发现:0,漫游:1,笔记:0,关注:1,搜索:1,首页自定义名称:0,我的自定义名称:0,漫游自定义名称:0,笔记自定义名称:0,发现自定义名称:0,隐藏顶部标签开关↓:--,心动:1,音乐:0,播客:0,听书:0,活动Tab:0,隐藏首页卡片开关↓:--,问候语:0,每日推荐:0,推荐歌单:0,最近常听:0,音乐合伙人:0,雷达歌单:1,排行榜:0,推荐专属歌单:0,你的专属歌单:1,私房推荐歌曲:1,红心相似歌曲:1
-#!arguments-desc= 底部Tab: 1=隐藏, 0=显示\n自定义名称: 留空则保持原名，填写则替换显示\n顶部Tab: 0=隐藏, 1=显示 (默认只留 心动 + 推荐)\n首页卡片: 1=显示, 0=隐藏
-#!date= 2026-11-25
-#!icon= https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/icons/netease.png
-
-[Script]
-# 通用接口 | 评论区、广告、红点等
-网易广告 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(batch|v\d\/resource\/comment\/floor\/get|v1\/user\/info|resource\/comments\/reply\/preload|comment\/feed\/inserted\/resources\/combined),requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js
-
-# 免流推广弹窗清空
-流量弹窗 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/sp\/flow\/popup\/query,requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js
-
-# 底部 Tab (支持自定义名称)
-底部标签 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/tab,requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, argument=FX={{{发现}}}&MY={{{漫游}}}&DT={{{笔记}}}&GZ={{{关注}}}&SOU={{{搜索}}}&SY_NAME={{{首页自定义名称}}}&WD_NAME={{{我的自定义名称}}}&MY_NAME={{{漫游自定义名称}}}&DT_NAME={{{笔记自定义名称}}}&FX_NAME={{{发现自定义名称}}}
-
-# 顶部 Tab (支持自定义名称)
-顶部标签 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/home\/framework\/top\/tab,requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, argument=XD={{{心动}}}&YY={{{音乐}}}&BK={{{播客}}}&TS={{{听书}}}&HDTAB={{{活动Tab}}}
-
-# 收银台广告
-收银广告 = type=http-response,pattern=^https?:\/\/((ipv4|interface\d?)\.)?music\.163\.com\/x?e?api\/vipactivity\/app\/cashier\/setting\/get,requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js
-
-# 首页推荐 (问候语、排行榜、雷达等)
-首页推荐 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)),requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js, argument=PRGG={{{问候语}}}&PRDRD={{{每日推荐}}}&PRSCVPT={{{推荐歌单}}}&PRST={{{最近常听}}}&HMPR={{{音乐合伙人}}}&PRRR={{{雷达歌单}}}&PRRK={{{排行榜}}}&PRMST={{{推荐专属歌单}}}&PRCN={{{你的专属歌单}}}&PRPRS={{{私房推荐歌曲}}}&PRRSS={{{红心相似歌曲}}}
-
-# 发现页
-发现页面 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/page\/discovery\/resource\/show,requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js
-
-# 我的页横幅 / 侧边栏入口
-我的页面 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource,requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js
-
-# 关注列表 (显示未关注)
-关注列表 = type=http-response,pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get,requires-body=1,max-size=0,timeout=20,binary-body-mode=1,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js
-
-# App 内设置页
-净化设置 = type=http-request,pattern=^https?:\/\/music\.163\.com\/wyy-settings,requires-body=0,timeout=20,script-path=https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/NeteasemusicAd/wyyad.js
-
-[Rule]
-DOMAIN,iadmusicmat.music.126.net,REJECT-NO-DROP
-DOMAIN,iadmat.nosdn.127.net,REJECT-NO-DROP
-DOMAIN,iadmatapk.nosdn.127.net,REJECT-NO-DROP
-DOMAIN,httpdns.n.netease.com,REJECT-NO-DROP
-DOMAIN,httpdns.music.163.com,REJECT-NO-DROP
-
-[Map Local]
-^https?:\/\/(ipv4|interface\d?)\.music\.163.com\/x?e?api\/ad data-type=text data="{}"
-^https?:\/\/interface\d?\.music\.163\.com\/[wx]?e?api\/(?:side-bar\/mini-program\/music-service\/account|delivery\/(batch-deliver|deliver)|moment\/tab\/info\/get|yunbei\/account\/entrance\/get) data-type=text data="{}"
-^https?:\/\/music\.163\.com\/x?eapi\/delivery\/(batch-deliver|deliver) data-type=text data="{}"
-^https?:\/\/interface\d?\.music\.163\.com\/x?eapi\/(?:resource\/comments?\/musiciansaid|community\/friends\/fans-group\/artist\/group\/get|user\/sub\/artist|music\/songshare\/text\/recommend\/get|mine\/applet\/redpoint|resniche\/position\/play\/new\/get) data-type=text data="{}"
-^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/search\/default data-type=text data="{}"
-^https?:\/\/interface\d?\.music\.163.com\/[wx]?e?api\/(?:search\/(chart|rcmd\/keyword|specialkeyword)|resource-exposure\/|activity\/bonus\/playpage\/time\/query) data-type=text data="{}"
-^https?:\/\/interface\d?\.music\.163.com\/x?eapi\/(?:mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}"
-^https?:\/\/interface\d?\.music\.163\.com\/store\/x?e?api\/(webconfig|entryconfig) data-type=text data="{}"
-
-[MITM]
-hostname = %APPEND% music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, httpdns.n.netease.com, ipv4.music.163.com
+// 网易云音乐去广告内置开关版 by Brio
+// 接口与默认开关参考 Yu9191 / githubdulong/Script 公开模块，在此注明；脚本为自写。
+const url = ($request && $request.url) || "";
+const store = {
+  get(k){ try{ return typeof $prefs!=="undefined" ? $prefs.valueForKey(k) : (typeof $persistentStore!=="undefined" ? $persistentStore.read(k) : null); }catch(e){ return null; } },
+  set(k,v){ try{ if(typeof $prefs!=="undefined") $prefs.setValueForKey(v,k); else if(typeof $persistentStore!=="undefined") $persistentStore.write(v,k); }catch(e){} }
+};
+const BOTTOM = ["发现","漫游","笔记","关注","搜索"];
+const TOP = ["心动","音乐","播客","听书","活动Tab"];
+const HOME = ["问候语","每日推荐","推荐歌单","最近常听","音乐合伙人","雷达歌单","排行榜","推荐专属歌单","你的专属歌单","私房推荐歌曲","红心相似歌曲"];
+const DEFAULTS = {"漫游":true,"关注":true,"搜索":true,"心动":true,"雷达歌单":true,"你的专属歌单":true,"私房推荐歌曲":true,"红心相似歌曲":true};
+const CODES = {FX:"发现",MY:"漫游",DT:"笔记",GZ:"关注",SOU:"搜索",XD:"心动",YY:"音乐",BK:"播客",TS:"听书",HDTAB:"活动Tab",PRGG:"问候语",PRDRD:"每日推荐",PRSCVPT:"推荐歌单",PRST:"最近常听",HMPR:"音乐合伙人",PRRR:"雷达歌单",PRRK:"排行榜",PRMST:"推荐专属歌单",PRCN:"你的专属歌单",PRPRS:"私房推荐歌曲",PRRSS:"红心相似歌曲"};
+const RENAMES = {SY_NAME:"首页",WD_NAME:"我的",MY_NAME:"漫游",DT_NAME:"笔记",FX_NAME:"发现"};
+function loadCfg(){
+  let cfg = Object.assign({}, DEFAULTS);
+  try{
+    const a = typeof $argument!=="undefined" ? String($argument) : "";
+    a.split("&").forEach(p=>{ const i=p.indexOf("="); if(i<0) return; const k=p.slice(0,i), v=decodeURIComponent(p.slice(i+1));
+      if(CODES[k]) cfg[CODES[k]] = (v==="1"||v==="true");
+      if(RENAMES[k] && v && v!=="0") cfg["name_"+RENAMES[k]] = v;
+    });
+  }catch(e){}
+  try{ const s = store.get("netease_full_cfg"); if(s) Object.assign(cfg, JSON.parse(s)); }catch(e){}
+  return cfg;
+}
+if (url.includes("/wyy-settings")) {
+  const m = url.match(/[?&]save=([^&]+)/);
+  if (m) {
+    try{ store.set("netease_full_cfg", decodeURIComponent(m[1])); }catch(e){}
+    $done({response:{status:200,headers:{"Content-Type":"application/json"},body:"{\"ok\":1}"}});
+  } else if ($request.method === "POST" && $request.body) {
+    store.set("netease_full_cfg", $request.body);
+    $done({response:{status:200,headers:{"Content-Type":"application/json"},body:"{\"ok\":1}"}});
+  } else {
+    const cfg = loadCfg();
+    const groups = {"底部 Tab（开启即隐藏，重启 App 生效）":BOTTOM,"顶部 Tab（开启即显示，推荐始终显示）":TOP,"首页卡片（开启即显示，下拉刷新生效）":HOME};
+    let rows = "";
+    for (const g in groups) {
+      rows += "<h3>"+g+"</h3><div class=card>";
+      for (const n of groups[g]) rows += '<div class=row><span>'+n+'</span><input type=checkbox data-k="'+n+'"'+(cfg[n]?" checked":"")+'></div>';
+      rows += "</div>";
+    }
+    let names = "";
+    for (const n of ["首页","我的","漫游","笔记","发现"]) names += '<div class=row><span>'+n+'</span><input type=text data-name="'+n+'" placeholder=原名 value="'+(cfg["name_"+n]||"")+'"></div>';
+    const html = '<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>去广告设置</title>'
+      + '<style>body{font-family:-apple-system;background:#eef2f8;margin:0;padding:16px}h3{color:#666;font-size:13px;font-weight:400}.card{background:#fff;border-radius:14px;padding:4px 16px;margin-bottom:8px}.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #eee}.row:last-child{border-bottom:0}input[type=checkbox]{width:44px;height:24px;accent-color:#f33}input[type=text]{border:0;text-align:right;font-size:15px;width:120px}button{width:100%;padding:16px;border:0;border-radius:14px;background:#fff;color:#f33;font-size:16px;margin-top:12px}</style>'
+      + '<h2>去广告设置</h2>' + rows + '<h3>底部 Tab 名称（留空保持原名）</h3><div class=card>' + names + '</div>'
+      + '<button onclick="save()">保存</button><button onclick="reset()">恢复默认</button>'
+      + '<script>function collect(){var o={};document.querySelectorAll("input[type=checkbox]").forEach(function(i){o[i.dataset.k]=i.checked});document.querySelectorAll("input[type=text]").forEach(function(i){if(i.value)o["name_"+i.dataset.name]=i.value});return o}'
+      + 'function save(){fetch(location.pathname+"?save="+encodeURIComponent(JSON.stringify(collect()))).then(function(){alert("已保存，重启网易云生效")})}'
+      + 'function reset(){fetch(location.pathname+"?save="+encodeURIComponent("{}")).then(function(){location.reload()})}</script>';
+    $done({response:{status:200,headers:{"Content-Type":"text/html;charset=utf-8"},body:html}});
+  }
+} else {
+  let body = ($response && $response.body) || "";
+  try {
+    const cfg = loadCfg();
+    const isBottom = /link\/home\/framework\/tab/.test(url) && !/top\/tab/.test(url);
+    const isTop = /link\/home\/framework\/top\/tab/.test(url);
+    const isHome = /homepage\/block\/page|link\/page\/rcmd\//.test(url);
+    const nameOf = x => (x && typeof x==="object") ? (x.name||x.title||x.text||x.tabName||x.blockName||"") : "";
+    const clean = v => {
+      if (Array.isArray(v)) return v.map(clean).filter(x=>{
+        if (!x || typeof x!=="object") return true;
+        if (x.ad || x.adInfo || x.promotion || x.isAd) return false;
+        const n = nameOf(x);
+        if (isBottom && BOTTOM.includes(n) && cfg[n]) return false;
+        if (isTop && TOP.includes(n) && !cfg[n]) return false;
+        if (isHome && HOME.includes(n) && !cfg[n]) return false;
+        return true;
+      });
+      if (v && typeof v==="object") {
+        const n = nameOf(v);
+        if ((isBottom||isTop) && cfg["name_"+n]) { if(v.name) v.name=cfg["name_"+n]; if(v.title) v.title=cfg["name_"+n]; }
+        for (const k of Object.keys(v)) {
+          if (/^(ad|ads|adInfo|advertisement|promotion|banner|popup|redPoint|redpoint)$/i.test(k)) delete v[k];
+          else v[k] = clean(v[k]);
+        }
+      }
+      return v;
+    };
+    body = JSON.stringify(clean(JSON.parse(body)));
+  } catch(e) {}
+  $done({body});
+}

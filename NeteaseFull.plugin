@@ -1,5 +1,5 @@
 #!name=网易云音乐去广告内置开关版
-#!desc=接口与默认开关参考 Yu9191 / githubdulong/Script 公开模块，在此注明；脚本为自写。默认隐藏漫游/关注/搜索，顶部只留心动+推荐，首页只留雷达歌单/你的专属歌单/私房推荐歌曲/红心相似歌曲。设置页：浏览器打开 music.163.com/wyy-settings，保存后重启网易云。
+#!desc=接口与默认开关参考 Yu9191 / githubdulong/Script 公开模块，在此注明；脚本为自写。默认隐藏漫游/关注/搜索，顶部只留心动+推荐，首页只留雷达歌单/你的专属歌单/私房推荐歌曲/红心相似歌曲。设置页：浏览器打开 interface3.music.163.com/wyy-settings，保存后重启网易云。
 #!author=Brio
 
 [Script]
@@ -12,7 +12,7 @@ http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/(homepa
 http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/page\/discovery\/resource\/show script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=发现页面
 http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/link\/position\/show\/resource script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=我的页面
 http-response ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/user\/follow\/users\/mixed\/get script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=关注列表
-http-request ^https?:\/\/music\.163\.com\/wyy-settings script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=去广告设置
+http-request ^https?:\/\/(interface\d?\.)?music\.163\.com\/wyy-settings script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/netease-full.js, requires-body=true, timeout=20, tag=去广告设置
 
 [Rewrite]
 ^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/x?e?api\/ad - reject-dict

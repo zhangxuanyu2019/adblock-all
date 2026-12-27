@@ -27,10 +27,10 @@ if (url.includes("/wyy-settings")) {
   const m = url.match(/[?&]save=([^&]+)/);
   if (m) {
     try{ store.set("netease_full_cfg", decodeURIComponent(m[1])); }catch(e){}
-    $done({response:{status:200,headers:{"Content-Type":"application/json"},body:"{\"ok\":1}"}});
+    $done({status:"HTTP/1.1 200 OK",headers:{"Content-Type":"application/json"},body:"{\"ok\":1}",response:{status:200,headers:{"Content-Type":"application/json"},body:"{\"ok\":1}"}});
   } else if ($request.method === "POST" && $request.body) {
     store.set("netease_full_cfg", $request.body);
-    $done({response:{status:200,headers:{"Content-Type":"application/json"},body:"{\"ok\":1}"}});
+    $done({status:"HTTP/1.1 200 OK",headers:{"Content-Type":"application/json"},body:"{\"ok\":1}",response:{status:200,headers:{"Content-Type":"application/json"},body:"{\"ok\":1}"}});
   } else {
     const cfg = loadCfg();
     const groups = {"底部 Tab（开启即隐藏，重启 App 生效）":BOTTOM,"顶部 Tab（开启即显示，推荐始终显示）":TOP,"首页卡片（开启即显示，下拉刷新生效）":HOME};
@@ -49,7 +49,7 @@ if (url.includes("/wyy-settings")) {
       + '<script>function collect(){var o={};document.querySelectorAll("input[type=checkbox]").forEach(function(i){o[i.dataset.k]=i.checked});document.querySelectorAll("input[type=text]").forEach(function(i){if(i.value)o["name_"+i.dataset.name]=i.value});return o}'
       + 'function save(){fetch(location.pathname+"?save="+encodeURIComponent(JSON.stringify(collect()))).then(function(){alert("已保存，重启网易云生效")})}'
       + 'function reset(){fetch(location.pathname+"?save="+encodeURIComponent("{}")).then(function(){location.reload()})}</script>';
-    $done({response:{status:200,headers:{"Content-Type":"text/html;charset=utf-8"},body:html}});
+    $done({status:"HTTP/1.1 200 OK",headers:{"Content-Type":"text/html;charset=utf-8"},body:html,response:{status:200,headers:{"Content-Type":"text/html;charset=utf-8"},body:html}});
   }
 } else {
   let body = ($response && $response.body) || "";

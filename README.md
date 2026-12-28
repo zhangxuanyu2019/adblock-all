@@ -148,12 +148,12 @@ https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/QQMusicClean.sgmodu
 
 QX 用户还要把拦截规则加到 `[filter_local]` **最前面**（加在后面会被前面的规则先匹配）：`host, ad.tencentmusic.com, reject`、`host, adcdn6.tencentmusic.com, reject`、`host, tmead.y.qq.com, reject`、`host, pgdt.gtimg.cn, reject`、`host-suffix, gdt.qq.com, reject`、`host-suffix, gdtimg.com, reject`。Loon/Surge 已内置。
 
-注意：开屏和推荐页广告会预加载缓存，清缓存清不掉。装好规则后广告还在的话，卸载重装 QQ 音乐即可（2026-12-27 实测有效）。
+注意：开屏广告素材会提前预加载缓存，清缓存清不掉。2026-12-27 实测：卸载重装后一度无广告，下午开屏广告又靠预加载缓存回来；三版已补开屏素材路径拦截（`y.gtimg.cn` 的 `t_splash_info` 等，参考 fmz200/wool_scripts），装好后仍有开屏广告的话再卸载重装一次清掉旧缓存。补拦截后是否长期干净还在验证中。
 
 
 ## 更新日志
 
-- 2026-12-27：新增 QQ音乐去广告（开屏+推荐页，QX/Loon/Surge 三版，卸载重装后实测无广告）
+- 2026-12-27：新增 QQ音乐去广告（开屏+推荐页，QX/Loon/Surge 三版；开屏预加载缓存问题验证中）
 - 2026-12-27：README 改为各端订阅链接 + 设置说明
 - 2026-12-26：新增微信公众号去广告（待验证，接口组合参考 RuCu6）
 - 2026-12-26：新增财新去广告 + 自动签到（QX/Loon/Surge 三版）

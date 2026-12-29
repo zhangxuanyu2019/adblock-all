@@ -151,7 +151,19 @@ QX 用户还要把拦截规则加到 `[filter_local]` **最前面**（加在后�
 注意：开屏广告素材会提前预加载缓存，清缓存清不掉。2026-12-27 实测：卸载重装后一度无广告，下午开屏广告又靠预加载缓存回来；三版已补开屏素材路径拦截（`y.gtimg.cn` 的 `t_splash_info` 等，参考 fmz200/wool_scripts），装好后仍有开屏广告的话再卸载重装一次清掉旧缓存。补拦截后是否长期干净还在验证中。
 
 
+## 微博净化（开屏+信息流）
+
+来源：Morales Rodrigo 经 Cosmo 共享，Brio 补开屏预加载拦截并托管。2026-12-29 实测 QX 开屏广告去掉。
+
+- Quantumult X：https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/WeiboClean.conf
+- Loon：https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/WeiboClean.plugin
+- Surge：https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/WeiboClean.sgmodule
+
+装好后开启 MitM 并信任证书，杀掉微博重开。Loon/Surge 版未实测。
+
 ## 更新日志
+
+- 2026-12-29：新增微博净化（开屏+信息流，QX/Loon/Surge 三版，QX 实测开屏去掉）
 
 - 2026-12-27：新增 QQ音乐去广告（开屏+推荐页，QX/Loon/Surge 三版；开屏预加载缓存问题验证中）
 - 2026-12-27：README 改为各端订阅链接 + 设置说明

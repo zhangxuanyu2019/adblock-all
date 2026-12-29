@@ -1,0 +1,16 @@
+# 来源：Morales Rodrigo 经 Cosmo 共享，Brio 托管
+#!name=微博净化
+#!desc=开屏广告 + 信息流推广 + 评论区推广净化，只处理广告/推广接口，不碰账号、会员和正常博文
+# 用法：把下面 script-path 换成你自己托管的 weibo-clean.js 链接，
+# 再把本文件作为 Surge 模块导入，并开启 MitM、信任证书。
+
+[URL Rewrite]
+# 开屏广告：直接拦截，返回空 JSON
+^https?:\/\/(sdk|wb)app\.uve\.weibo\.com\/(interface\/sdk\/sdkad\.php|wbapplua\/wbpullad\.lua) - reject-dict
+
+[Script]
+# 信息流 / 评论 / 搜索等：脚本清理推广内容
+微博净化 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/(statuses\/(unread|extend|positives\/get|(friends|video)(\/|_)(mix)?timeline)|stories\/(video_stream|home_list)|(groups|fangle)\/timeline|profile\/statuses|comments\/build_comments|photo\/recommend_list|service\/picfeed|searchall|cardlist|page|!\/photos\/pic_recommend_status|video\/tiny_stream_video_list|photo\/info), requires-body=true, max-size=-1, timeout=10, script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/weibo-clean.js
+
+[MITM]
+hostname = %APPEND% api.weibo.cn, mapi.weibo.com, *.uve.weibo.com

@@ -2,12 +2,11 @@ const KEY="ct189_req";
 if(typeof $request!=="undefined"){
   const h=$request.headers;
   const m=h.appMethod||h.AppMethod||h.appmethod||"";
+  $notify("电信网关命中",m||"无appMethod",Object.keys(h).join(","));
   if(m.includes("packageInfo")||m.includes("ratable")){
     delete h["Content-Length"];
     $prefs.setValueForKey(JSON.stringify({url:$request.url,method:"POST",headers:h,body:$request.body}),KEY);
-    $notify("电信流量","","查询凭证已保存:"+m);
-  } else if(m){
-    $notify("电信接口",m,"");
+    $notify("电信流量","","查询凭证已保存");
   }
   $done({});
 }else{

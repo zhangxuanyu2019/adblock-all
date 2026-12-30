@@ -1,10 +1,25 @@
-#!name=看理想测试
-#!desc=看理想测试版，脚本由仓库作者自写
-#!tag=看理想
+#!name=看理想 App 解锁/去广告
+#!desc=看理想 App 去广告、VIP 权益处理、播放/下载解锁等功能
+#!author=baby + Aioneas
+#!homepage=https://github.com/Aioneas/Surge
+#!icon=https://raw.githubusercontent.com/Aioneas/Surge/main/Icon/kanlixiang.png
+
+[Rule]
+DOMAIN-SUFFIX,api.vistopia.com.cn,REJECT
+DOMAIN-SUFFIX,shop.vistopia.com.cn,REJECT
 
 [Rewrite]
+^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/advertisement(\?.*)?$ data-type=base64 data="eyJ2ZXJzaW9uIjoiMiIsImJnRnVuYyI6IlwyMF9fX2JsYWNrX21pbiJ9" status-code=200 header="Content-Type: application/json"
+^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/pop-up(\?.*)?$ data-type=base64 data="eyJ2ZXJzaW9uIjoiMiIsImJlZ2luIjoiZTUxZXJ4In0=" status-code=404 header="Content-Type: application/json"
 
 [Script]
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/header-new(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js, requires-body=true, timeout=10
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/config(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js, requires-body=true, timeout=10
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(reader\/(section-detail|detail)|user\/home|vip\/buy-list|services\/play-token(\?.*)?$), script-path=https://raw.githubusercontent.com/Aioneas/Surge/8918cca082e16cf42f7b72cd52f20e036724e719/Script/klx_app_video_compay.js, requires-body=true, timeout=15
+http-response ^https?:\/\/shop\.vistopia\.com\.cn\/vip_rights(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/b29d585e7953968337272a9e0f74a83676602e56/Script/klx_vip_page_hide_purchase.js, requires-body=true, timeout=10
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(services\/articles-play-token(\?.*)?$|content\/batch(\?.*)?$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_app_download_unlock.js?v=20260814g, requires-body=true, timeout=10
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/content\/(content-show\/\d+|article_list(\?.*)?) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_app_catalog_unlock.js, requires-body=true, timeout=10
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/user\/profile(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_profile_clean.js, requires-body=true, timeout=10
 
 [MITM]
 hostname = api.vistopia.com.cn, shop.vistopia.com.cn

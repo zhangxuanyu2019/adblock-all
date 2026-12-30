@@ -1,0 +1,10 @@
+#!name=看理想测试
+#!desc=看理想测试版，脚本由仓库作者自写
+#!tag=看理想
+
+[Rewrite]
+
+[Script]
+
+[MITM]
+hostname = api.vistopia.com.cn, shop.vistopia.com.cn

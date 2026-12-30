@@ -1,8 +1,9 @@
+// 电信流量查询 (Quantumult X)
+// 凭证已保存时只需定时任务；凭证失效时取消 189.conf 里获取凭证规则的注释，打开小程序查一次
 const KEY="ct189_req";
 if(typeof $request!=="undefined"){
   const h=$request.headers;
   const m=h.appMethod||h.AppMethod||h.appmethod||"";
-  $notify("电信网关命中",m||"无appMethod",Object.keys(h).join(","));
   if(m.includes("packageInfo")||m.includes("ratable")){
     delete h["Content-Length"];
     $prefs.setValueForKey(JSON.stringify({url:$request.url,method:"POST",headers:h,body:$request.body}),KEY);

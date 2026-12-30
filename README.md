@@ -161,7 +161,42 @@ QX 用户还要把拦截规则加到 `[filter_local]` **最前面**（加在后�
 
 装好后开启 MitM 并信任证书，杀掉微博重开。Loon/Surge 版未实测。
 
+## 电信流量查询（Quantumult X）
+
+打开中国电信小程序查询一次并保存查询凭证后，每天 9:00、21:00 自动查询通用/定向流量剩余量并通知。凭证只保存在本机 Quantumult X 中，不需要填写账号密码。
+
+来源：原创（zhangxuanyu2019）。
+
+### 订阅地址
+
+**Quantumult X 远程重写**
+
+```text
+https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/189.conf
+```
+
+### 设置说明
+
+1. 添加上面的远程重写，并确认 Quantumult X 已开启 MitM、已安装并信任证书，MitM 主机名包含 `wcmp.189.cn`。
+2. 远端规则默认注释了凭证获取，避免每次打开小程序都重复获取。首次使用时，把下面这行临时加入 `[rewrite_local]`：
+
+   ```text
+   ^https://wcmp\.189\.cn/xcxApiService/api/gateway url script-request-body https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/189.js
+   ```
+
+3. 把下面这行加入 `[task_local]`：
+
+   ```text
+   0 9,21 * * * https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/189.js, tag=电信流量, enabled=true
+   ```
+
+4. 打开中国电信小程序，进入流量查询或套餐余量页面。看到「查询凭证已保存」后，回到 Quantumult X，把第 2 步的本地规则注释或删除；以后打开小程序不会再重复获取凭证，定时查询照常运行。
+5. 定时查询提示「查询失败，请重新打开小程序」时，说明凭证可能已失效：重新加入第 2 步的本地规则，打开小程序查一次流量，保存成功后再注释或删除该行。
+6. 不要把包含请求头、请求体或本地脚本数据的日志和截图发给别人。
+
 ## 更新日志
+
+- 2026-12-30：新增电信流量查询（Quantumult X，原创；凭证捕获已真机确认，定时查询验证中）
 
 - 2026-12-29：新增微博净化（开屏+信息流，QX/Loon/Surge 三版，QX 实测开屏去掉）
 

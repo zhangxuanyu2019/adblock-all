@@ -35,7 +35,7 @@ http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/config(\?|$) s
 http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(reader\/(section-detail|detail)|user\/home|vip\/buy-list|services\/play-token(?!\?library_article_id=)) script-path=https://raw.githubusercontent.com/Aioneas/Surge/8918cca082e16cf42f7b72cd52f20e036724e719/Script/klx_app_video_compat.js, requires-body=true, timeout=15, tag=看理想VIP解锁, enable=true
 
 # 会员购买 H5：隐藏顶部套餐购买区、权益对比和底部购买栏，保留节目畅享等权益内容
-http-response ^https?:\/\/shop\.vistopia\.com\.cn\/vip_rights(?:\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/b29d585e7953968337272a\-f74a83676602e56/Script/klx_vip_page_hide_purchase.js, requires-body=true, timeout=10, tag=看理想会员页去购买区, enable=true
+http-response ^https?:\/\/shop\.vistopia\.com\.cn\/vip_rights(?:\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/b29d585e7953968337272a9e0f74a83676602e56/Script/klx_vip_page_hide_purchase.js, requires-body=true, timeout=10, tag=看理想会员页去购买区, enable=true
 
 # APP 下载链路：补齐下载入队依赖的 content 元数据和批量播放凭证
 http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(services\/articles-play-token(\?|$)|content\/batch(\?|$)) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_app_download_unlock.js?v=20260814g, requires-body=true, timeout=10, tag=看理想下载链路修正, enable=true

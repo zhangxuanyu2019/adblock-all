@@ -1,25 +1,37 @@
-#!name=看理想 App 解锁/去广告
-#!desc=看理想 App 去广告、VIP 权益处理、播放/下载解锁等功能
-#!author=baby + Aioneas
+
+#!name=看理想 App：去广告与兼容
+#!desc=看理想去广告、页面净化及播放兼容
+#!author=baby + Aioneas（Loon适配）
 #!homepage=https://github.com/Aioneas/Surge
-#!icon=https://raw.githubusercontent.com/Aioneas/Surge/main/Icon/kanlixiang.png
 
-[Rule]
-DOMAIN-SUFFIX,api.vistopia.com.cn,REJECT
-DOMAIN-SUFFIX,shop.vistopia.com.cn,REJECT
+[URL Rewrite]
+# 开屏广告
+^https?://api\.vistopia\.com\.cn/api/v2/home/advertisement(\?|$) mock-response-body data-type=json data="eyJzdGF0dXMiOiJzdWNjZXNzIiwiZGF0YSI6W119" mock-data-is-base64=true status-code=200
 
-[Rewrite]
-^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/advertisement(\?.*)?$ data-type=base64 data="eyJ2ZXJzaW9uIjoiMiIsImJnRnVuYyI6IlwyMF9fX2JsYWNrX21pbiJ9" status-code=200 header="Content-Type: application/json"
-^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/pop-up(\?.*)?$ data-type=base64 data="eyJ2ZXJzaW9uIjoiMiIsImJlZ2luIjoiZTUxZXJ4In0=" status-code=404 header="Content-Type: application/json"
+# 开屏弹窗
+^https?://api\.vistopia\.com\.cn/api/v2/other/pop-up(\?|$) mock-response-body data-type=json data="eyJzdGF0dXMiOiJlcnJvciIsImRhdGEiOm51bGx9" mock-data-is-base64=true status-code=404
 
 [Script]
-http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/header-new(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js, requires-body=true, timeout=10
-http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/config(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js, requires-body=true, timeout=10
-http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(reader\/(section-detail|detail)|user\/home|vip\/buy-list|services\/play-token(\?.*)?$), script-path=https://raw.githubusercontent.com/Aioneas/Surge/8918cca082e16cf42f7b72cd52f20e036724e719/Script/klx_app_video_compay.js, requires-body=true, timeout=15
-http-response ^https?:\/\/shop\.vistopia\.com\.cn\/vip_rights(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/b29d585e7953968337272a9e0f74a83676602e56/Script/klx_vip_page_hide_purchase.js, requires-body=true, timeout=10
-http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(services\/articles-play-token(\?.*)?$|content\/batch(\?.*)?$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_app_download_unlock.js?v=20260814g, requires-body=true, timeout=10
-http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/content\/(content-show\/\d+|article_list(\?.*)?) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_app_catalog_unlock.js, requires-body=true, timeout=10
-http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/user\/profile(\?.*)?$ script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_profile_clean.js, requires-body=true, timeout=10
+# 首页信息流去推广
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/header-new(\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js,tag=看理想去首页推广,requires-body=true,timeout=10,enable=true
+
+# 全局广告配置清理
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/config(\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js,tag=看理想去广告配置,requires-body=true,timeout=10,enable=true
+
+# VIP与视频兼容
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(reader\/(section-detail|detail)|user\/home|vip\/buy-list|services\/play-token(?!\?library_article_id=)) script-path=https://raw.githubusercontent.com/Aioneas/Surge/8918cca082e16cf42f7b72cd52f20e036724e719/Script/klx_app_video_compat.js,tag=看理想VIP与视频兼容,requires-body=true,timeout=15,enable=true
+
+# 会员页去购买区
+http-response ^https?:\/\/shop\.vistopia\.com\.cn\/vip_rights(?:\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/b29d585e7953968337272a9e0f74a83676602e56/Script/klx_vip_page_hide_purchase.js,tag=看理想会员页净化,requires-body=true,timeout=10,enable=true
+
+# 下载链路修正
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/(services\/articles-play-token(\?|$)|content\/batch(\?|$)) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_app_download_unlock.js?v=20260814g,tag=看理想下载链路修正,requires-body=true,timeout=10,enable=true
+
+# 节目目录处理
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/content\/(content-show\/\d+|article_list(\?|$)) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_app_catalog_unlock.js,tag=看理想目录处理,requires-body=true,timeout=10,enable=true
+
+# 资料页净化
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/user\/profile(\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_profile_clean.js,tag=看理想资料页净化,requires-body=true,timeout=10,enable=true
 
 [MITM]
-hostname = api.vistopia.com.cn, shop.vistopia.com.cn
+hostname = %APPEND% api.vistopia.com.cn, shop.vistopia.com.cn

@@ -1,0 +1,19 @@
+#!name=看理想去广告
+#!desc=看理想 App 去广告：开屏广告、弹窗、首页商品/会员推广、config 广告字段。需开启 MITM、重写与脚本。
+#!author=baby + Aioneas
+#!homepage=https://github.com/Aioneas/Surge
+#!icon=https://raw.githubusercontent.com/Aioneas/Surge/main/Icon/kanlixiang.png
+#!tag=看理想
+
+# 来源：baby + Aioneas（https://github.com/Aioneas/Surge），本仓库仅保留去广告部分
+
+[Rewrite]
+^https?://api\.vistopia\.com\.cn/api/v2/home/advertisement(\?|$) mock-response-body data-type=json data="{\"status\":\"success\",\"data\":[]}" status-code=200
+^https?://api\.vistopia\.com\.cn/api/v2/other/pop-up(\?|$) mock-response-body data-type=json data="{\"status\":\"error\",\"data\":null}" status-code=404
+
+[Script]
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/home\/header-new(\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js, requires-body=true, timeout=10, tag=看理想去首页推广, enable=true
+http-response ^https?:\/\/api\.vistopia\.com\.cn\/api\/v2\/other\/config(\?|$) script-path=https://raw.githubusercontent.com/Aioneas/Surge/main/Script/klx_no_ads.js, requires-body=true, timeout=10, tag=看理想去广告配置, enable=true
+
+[MITM]
+hostname = api.vistopia.com.cn

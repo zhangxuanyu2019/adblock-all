@@ -8,8 +8,8 @@ const write = (v, k) => isQX ? $prefs.setValueForKey(v, k) : $persistentStore.wr
 const notify = (t, s, b) => isQX ? $notify(t, s, b) : $notification.post(t, s, b);
 const sleep = ms => new Promise(ok => setTimeout(ok, ms));
 if (typeof $request !== "undefined") {
-  const c = $request.headers["Cookie"] || $request.headers["cookie"] || "";
-  notify("B站调试", c ? "有Cookie头" : "无Cookie头", Object.keys($request.headers).join(",")); if (c.includes("SESSDATA=") && c.includes("bili_jct=")) { write(c, KEY); notify("B站", "", "Cookie 获取成功"); }
+  const h=$request.headers; const c=Object.keys(h).filter(k=>k.toLowerCase()==="cookie").map(k=>h[k]).join("; "); const hasSess=c.includes("SESSDATA="),hasCsrf=c.includes("bili_jct="); console.log(`Cookie长度:${c.length} SESSDATA:${hasSess} bili_jct:${hasCsrf}`);
+  if(hasSess&&hasCsrf){write(c,KEY);notify("B站","","Cookie 获取成功");}else notify("B站","未抓到登录信息",`SESSDATA:${hasSess} bili_jct:${hasCsrf}`);
   $done({});
 } else { main().catch(e => notify("B站签到", "出错", String(e.message || e.error || e))).finally(() => $done()); }
 function send(opt) {

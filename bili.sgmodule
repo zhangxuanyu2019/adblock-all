@@ -2,6 +2,6 @@
 #!desc=每天9点观看/分享/投币。获取Cookie：Safari打开 bilibili.com 登录后刷新，看到「Cookie 获取成功」即可；B站App不请求nav接口，抓不到。
 [Script]
 B站获取Cookie = type=http-request, pattern=^https?:\/\/api\.bilibili\.com\/x\/web-interface\/nav, script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/bili.js
-B站签到 = type=cron, cronexp=0 9 * * *, script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/bili.js
+B站签到 = type=cron, cronexp="0 9 * * *", script-path=https://cdn.jsdelivr.net/gh/zhangxuanyu2019/adblock-all@main/bili.js
 [MITM]
 hostname = %APPEND% api.bilibili.com
